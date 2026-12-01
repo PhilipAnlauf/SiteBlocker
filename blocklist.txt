@@ -1,0 +1,5 @@
+# Default blocked sites
+chatgpt.com
+claude.com
+grok.com
+

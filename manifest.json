@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Custom Site Blocker",
+  "version": "1.1",
+  "description": "Blocks websites from a list, redirects to a custom block page, and can hide Google AI Overviews.",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "action": {
+    "default_icon": "icon.svg",
+    "default_title": "Site Blocker Settings"
+  },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": ["shared.js", "background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.google.com/search*",
+        "*://www.google.co.uk/search*",
+        "*://www.google.ca/search*",
+        "*://www.google.com.au/search*",
+        "*://www.google.de/search*",
+        "*://www.google.fr/search*",
+        "*://www.google.es/search*",
+        "*://www.google.it/search*",
+        "*://www.google.nl/search*",
+        "*://www.google.co.in/search*",
+        "*://www.google.co.jp/search*",
+        "*://www.google.com.br/search*",
+        "*://www.google.com.mx/search*"
+      ],
+      "js": ["shared.js", "content-google.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "custom-site-blocker@local.dev",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

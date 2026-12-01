@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Blocker Settings</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f9fafb;
+      color: #111827;
+    }
+    h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .row:last-child { border-bottom: none; }
+    .row.strong { font-weight: 600; }
+    .hint { color: #6b7280; font-size: 0.85rem; margin: 4px 0 0; }
+    .controls { display: flex; align-items: center; gap: 12px; }
+
+    select, .add-section input {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    select:disabled { opacity: 0.5; }
+
+    .add-section { display: flex; gap: 8px; margin-bottom: 6px; }
+    .add-section input { flex: 1; }
+    .btn {
+      padding: 8px 16px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn:hover { background: #1d4ed8; }
+    #add-error { color: #dc2626; font-size: 0.85rem; min-height: 1.2em; margin: 0 0 8px; }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s, background 0.2s;
+    }
+    .delete-btn:hover { color: #dc2626; background: #fee2e2; }
+
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #ccc; transition: .2s; border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px;
+      left: 3px; bottom: 3px; background-color: white;
+      transition: .2s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #2563eb; }
+    input:checked + .slider:before { transform: translateX(20px); }
+    input:focus-visible + .slider { outline: 2px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1>Site Blocker Settings</h1>
+
+  <div class="card">
+    <div class="row strong">
+      <span>Blocker Active</span>
+      <label class="switch">
+        <input type="checkbox" id="master-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Google Search</h2>
+    <div class="row">
+      <span>Hide AI Overviews</span>
+      <label class="switch">
+        <input type="checkbox" id="ai-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="row">
+      <div>
+        <span>Method</span>
+        <p class="hint" id="ai-method-hint"></p>
+      </div>
+      <select id="ai-method">
+        <option value="web">Web results view</option>
+        <option value="hide">Hide in page</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Blocked Sites</h2>
+    <div class="add-section">
+      <input type="text" id="new-domain-input" placeholder="Add website (e.g. instagram.com)">
+      <button id="add-domain-btn" class="btn">Add</button>
+    </div>
+    <p id="add-error" role="alert"></p>
+    <div id="site-list"></div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

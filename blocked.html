@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Blocked</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #121212;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    #settings-btn {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: transparent;
+      border: none;
+      color: #a0a0a0;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: color 0.2s, background 0.2s;
+    }
+    #settings-btn:hover {
+      color: #ffffff;
+      background: #2a2a2a;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    p { color: #b0b0b0; font-size: 1.1rem; }
+    .domain { color: #ff6b6b; font-weight: 600; }
+
+    #search-form {
+      margin-top: 36px;
+      width: min(520px, 90vw);
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+    .search-box input[type="search"] {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: #f5f5f5;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-box input[type="search"]:focus { border-color: #5b8def; }
+    .search-box button {
+      padding: 0 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .search-box button:hover { background: #1d4ed8; }
+    .modes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .modes label { cursor: pointer; }
+    .modes input { position: absolute; opacity: 0; pointer-events: none; }
+    .modes span {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      border: 1px solid #333;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .modes label:hover span { color: #fff; }
+    .modes input:checked + span { color: #fff; background: #2a2a2a; border-color: #5b8def; }
+    .modes input:focus-visible + span { outline: 2px solid #5b8def; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <button id="settings-btn" title="Extension Settings" aria-label="Settings">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <h1>This site is blocked</h1>
+  <p>Access to <span id="blocked-domain" class="domain">this website</span> is restricted by your blocklist.</p>
+
+  <form id="search-form" autocomplete="off">
+    <div class="search-box">
+      <input type="search" id="search-input" placeholder="Search for something to read instead…" aria-label="Search query" autofocus>
+      <button type="submit">Search</button>
+    </div>
+    <div class="modes" role="radiogroup" aria-label="Search type">
+      <label><input type="radio" name="mode" value="web" checked><span>Web</span></label>
+      <label><input type="radio" name="mode" value="news"><span>News</span></label>
+      <label><input type="radio" name="mode" value="scholar"><span>Scholar</span></label>
+    </div>
+  </form>
+
+  <script src="blocked.js"></script>
+</body>
+</html>
