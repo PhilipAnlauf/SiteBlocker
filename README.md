@@ -1,3 +1,5 @@
+This project was one designed where students were encouraged to use AI as a development tool for anything they were passionate about, as such I chose one to block AI resources and encourage users to do hands on learning themselves.
+
 # Custom Site Blocker
 
 A Firefox extension that blocks websites from a list you control, redirects you to a custom block page with a search bar that encourages research over AI answers, and can hide Google's AI Overviews.
